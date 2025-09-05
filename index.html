@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Intune All Hands Bingo</title>
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root{ --bg:#0b0d12; --card:#111520; --ink:#e8eefc; --muted:#9fb0d8; --accent:#4f8cff; --hit:#34d399; --grid:#223153; }
+    html,body{height:100%; margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; background: var(--bg); color: var(--ink);}
+    .wrap{max-width:900px; margin:0 auto; padding:16px;}
+    header{display:flex; gap:12px; align-items:center; justify-content:space-between;}
+    h1{font-size:22px; font-weight:800; letter-spacing:.3px; margin:8px 0 0}
+    .sub{color:var(--muted); font-size:12px; margin-top:2px}
+    .btns{display:flex; gap:10px;}
+    button{appearance:none; border:0; padding:10px 14px; border-radius:12px; font-weight:700; background:#1a2336; color:var(--ink); box-shadow: 0 0 0 1px #2a3b66 inset;}
+    button.primary{background:var(--accent); color:white; box-shadow:none}
+    button:active{transform: translateY(1px)}
+    .board{margin-top:14px; background:var(--card); border-radius:18px; padding:10px; box-shadow:0 10px 24px rgba(0,0,0,.35), 0 0 0 1px #1a2746 inset}
+    .grid{display:grid; grid-template-columns: repeat(5, 1fr); gap:8px}
+    .cell{position:relative; background:#0e1424; border-radius:14px; padding:10px; min-height:70px;
+          box-shadow:0 0 0 1px var(--grid) inset; display:flex; align-items:center; justify-content:center; text-align:center;
+          font-weight:700; line-height:1.2;}
+    .cell small{font-weight:600; color:var(--muted)}
+    .cell.free{background:linear-gradient(135deg, #153bff33, #34d39933); box-shadow:0 0 0 2px #4f8cff inset}
+    .cell.marked{background:linear-gradient(180deg,#0f1c33,#0b2b23); box-shadow:0 0 0 2px var(--hit) inset}
+    .cell .tick{position:absolute; right:8px; bottom:8px; width:22px; height:22px; border-radius:50%; background:var(--hit); color:#032114; display:none; align-items:center; justify-content:center; font-weight:900}
+    .cell.marked .tick{display:flex}
+    .footer{color:var(--muted); font-size:12px; text-align:center; margin:14px 0 6px}
+    .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:20px; background:#101827; color:#cfe0ff; padding:10px 14px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.4); display:none}
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.5);}
+    .modal > div{background:#0e1322; border-radius:16px; padding:18px; width:min(92vw, 420px); text-align:center; box-shadow:0 0 0 1px #27345a inset}
+    .modal h2{margin:.2rem 0 .5rem;}
+    canvas#confetti{position:fixed; inset:0; pointer-events:none}
+    @media (min-width:420px){ .cell{min-height:90px; padding:14px} }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Microsoft Intune — All Hands Bingo</h1>
+        <div class="sub">Tap squares to mark. New Board → reshuffle. Center is Free.</div>
+      </div>
+      <div class="btns">
+        <button id="newBtn" class="primary">New Board</button>
+        <button id="shareBtn">Share</button>
+      </div>
+    </header>
+
+    <section class="board">
+      <div id="grid" class="grid" role="grid" aria-label="Bingo board"></div>
+    </section>
+
+    <div class="footer">Bingo checks rows, columns, and diagonals automatically.</div>
+  </div>
+
+  <div id="toast" class="toast" role="status">Copied link!</div>
+  <div id="winModal" class="modal" aria-hidden="true">
+    <div>
+      <h2>🎉 Bingo!</h2>
+      <p>Nice one. Screenshot and flex in chat 😎</p>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:10px">
+        <button id="closeWin" class="primary">Keep Playing</button>
+        <button id="reshuffle">New Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script>
+    if('serviceWorker' in navigator){ navigator.serviceWorker.register('service-worker.js'); }
+  </script>
+</body>
+</html>
